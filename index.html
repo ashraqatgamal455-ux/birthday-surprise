@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>مفاجأة عيد ميلاد</title>
+
+<style>
+body {
+    background-color: #ffe6f0;
+    text-align: center;
+    font-family: Arial;
+    direction: rtl;
+}
+
+h1 {
+    color: #ff3399;
+}
+
+p {
+    color: #333;
+}
+
+button {
+    background-color: #ff4da6;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #e60073;
+}
+
+/* الزرار لما يتحدد */
+.selected {
+    background-color: #4CAF50 !important; /* أخضر */
+}
+
+#message {
+    color: white;
+    background-color: #ff4d4d;
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 8px;
+    display: none;
+    width: fit-content;
+    margin: auto;
+}
+</style>
+</head>
+
+<body>
+
+<h1>كل سنة وانت طيب يا حبيبي ❤️</h1>
+
+<p>جاوب على الأسئلة عشان تشوف المفاجأة 🥰</p>
+
+<!-- السؤال 1 -->
+<p>1) بتحب مين أكتر؟</p>
+<button onclick="selectButton(this); answer1('a')">لاند كروزر</button>
+<button onclick="selectButton(this); answer1('b')">البطاطس المقلية</button>
+<button onclick="selectButton(this); answer1('c')">انا 🥰❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️</button>
+
+<br><br>
+
+<!-- السؤال 2 -->
+<p>2) لو قولتلك مش قادرة أطبخ؟</p>
+<button onclick="selectButton(this); answer2('a')">هاتقولي انا جعان قومي اعملي أي حاجة</button>
+<button onclick="selectButton(this); answer2('b')">هاتقولي ارتاحي يا حبيبتي وأنا أطلب أكل</button>
+<button onclick="selectButton(this); answer2('c')"> هتروح تاكل عند مامتك وتسيبني</button>
+
+<br><br>
+
+<!-- السؤال 3 -->
+<p>3) لو خبطت العربية؟</p>
+<button onclick="selectButton(this); answer3('a')">فداكي ألف عربية</button>
+<button onclick="selectButton(this); answer3('b')">هتقولي ان عادي كدا كدا الستات مش بتعرف تسوق</button>
+<button onclick="selectButton(this); answer3('c')"> هتزعل و تقولي مش هديهالك تاني </button>
+
+<p id="message"></p>
+
+<script>
+
+let score = 0;
+
+function selectButton(btn) {
+
+    // نشيل التحديد من نفس السؤال
+    let buttons = btn.parentElement.getElementsByTagName("button");
+
+    for (let b of buttons) {
+        b.classList.remove("selected");
+    }
+
+    // نحدد الزرار اللي اتضغط
+    btn.classList.add("selected");
+}
+
+function showWrongMessage() {
+    let msg = document.getElementById("message");
+    msg.style.display = "block";
+    msg.innerText = "جاوب صح عشان تشوف المفاجأة 😌";
+
+    setTimeout(() => {
+        msg.style.display = "none";
+    }, 2000);
+}
+
+function checkDone() {
+    if(score == 3) {
+        window.location.href = "page2.html";
+    }
+}
+
+function answer1(ans) {
+    if(ans == "c") score++;
+    else showWrongMessage();
+    checkDone();
+}
+
+function answer2(ans) {
+    if(ans == "b") score++;
+    else showWrongMessage();
+    checkDone();
+}
+
+function answer3(ans) {
+    if(ans == "a") score++;
+    else showWrongMessage();
+    checkDone();
+}
+
+</script>
+
+</body>
+</html>
